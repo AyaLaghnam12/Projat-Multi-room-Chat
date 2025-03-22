@@ -11,6 +11,7 @@ import {useThemeStore } from "./store/useThemeStore";
 import { useEffect } from "react";
 import {Loader} from "lucide-react";
 import { Toaster} from "react-hot-toast";
+import { Navigate } from "react-router-dom";
 
 
 const App =() => {
