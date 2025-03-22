@@ -1,0 +1,22 @@
+{
+    "devDependencies": {
+      "autoprefixer": "^10.4.21",
+      "postcss": "^8.5.3",
+      "tailwindcss": "^4.0.14"
+    },
+    "name": "app",
+    "version": "1.0.0",
+    "main": "index.js",
+    "dependencies": {
+      "browserslist": "^4.24.4",
+      "source-map-js": "^1.2.1"
+    },
+    "scripts": {
+    "build":"npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
+    "start":  "npm run start --prefix backend  "     
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "description": ""
+  }

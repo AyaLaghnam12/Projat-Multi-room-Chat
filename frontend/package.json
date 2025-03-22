@@ -1,0 +1,41 @@
+{
+  "type": "module",
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@alloc/quick-lru": "^5.2.0",
+    "@tailwindcss/postcss": "^4.0.14",
+    "@vitejs/plugin-react": "^4.3.4",
+    "app": "file:..",
+    "arg": "^5.0.2",
+    "autoprefixer": "^10.4.21",
+    "axios": "^1.8.3",
+    "daisyui": "^1.14.0",
+    "didyoumean": "^1.2.2",
+    "dlv": "^1.1.3",
+    "is-glob": "^4.0.3",
+    "lucide-react": "^0.482.0",
+    "postcss-js": "^4.0.1",
+    "postcss-load-config": "^6.0.1",
+    "postcss-nested": "^7.0.2",
+    "postcss-selector-parser": "^7.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hot-toast": "^2.5.2",
+    "react-router-dom": "^7.3.0",
+    "socket.io-client": "^4.8.1",
+    "tailwindcss": "^2.2.19",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "postcss": "^8.4.6",
+    "vite": "^6.2.2"
+  }
+}
