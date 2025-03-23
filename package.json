@@ -10,6 +10,7 @@
     "dependencies": {
         "browserslist": "^4.24.4",
         "cors": "^2.8.5",
+        "socket.io-client": "^4.8.1",
         "source-map-js": "^1.2.1"
     },
     "scripts": {
