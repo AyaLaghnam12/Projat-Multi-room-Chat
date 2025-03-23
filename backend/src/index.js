@@ -8,7 +8,6 @@ import cors from "cors";
 import {app , server} from "./lib/socket.js";
 import path from "path";
 
-
 dotenv.config();
 const PORT = process.env.PORT ; 
 const __dirname= path.resolve;
@@ -16,10 +15,12 @@ const __dirname= path.resolve;
 app.use(express.json());
 app.use(cookieParser());
 app.use(
-  cors({
-  origin:"http//localhost:5192",
-  credentials: true,
-}));
+  app.use(
+    cors({
+      origin: "http://localhost:5192",
+      credentials: true,
+    })
+));
 app.use("/api/auth", authRoutes);
 app.use("/api/message", messageRoutes);
 
@@ -36,6 +37,3 @@ server.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
     connectDB();
   });
-
-
-
