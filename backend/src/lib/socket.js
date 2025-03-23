@@ -1,40 +1,39 @@
 import { Server } from "socket.io";
-import { createServer } from "http";
+import http from "http";
+import express from "express";
 
-const setupSocket = (app) => {
-  const httpServer = createServer(app);
+const app = express();
+const server = http.createServer(app);
 
-  const io = new Server(httpServer, {
-    cors: {
-      origin: "http://localhost:5192",
-    },
+const io = new Server(server, {
+  cors: {
+    origin: ["http://localhost:5192"],
+  },
+});
+
+const userSocketMap = {}; 
+
+export function getReceiverSocketId(userId) {
+  return userSocketMap[userId] || null; 
+}
+
+io.on("connection", (socket) => {
+  console.log("A user connected", socket.id);
+
+  const userId = socket.handshake.query.userId;
+  if (userId) {
+    userSocketMap[userId] = socket.id;
+  }
+
+  io.emit("getOnlineUsers", Object.keys(userSocketMap));
+
+  socket.on("disconnect", () => {
+    console.log("A user disconnected", socket.id);
+    if (userId) {
+      delete userSocketMap[userId];
+    }
+    io.emit("getOnlineUsers", Object.keys(userSocketMap));
   });
+});
 
-  io.on("connection", (socket) => {
-    console.log(`User connected: ${socket.id}`);
-
-    socket.on("joinRoom", (roomName) => {
-      socket.join(roomName);
-      console.log(`User ${socket.id} joined room: ${roomName}`);
-      io.to(roomName).emit("message", `${socket.id} has joined the room.`);
-    });
-
-    socket.on("sendMessage", (message, roomName) => {
-      io.to(roomName).emit("message", message);
-    });
-
-    socket.on("leaveRoom", (roomName) => {
-      socket.leave(roomName);
-      console.log(`User ${socket.id} left room: ${roomName}`);
-      io.to(roomName).emit("message", `${socket.id} has left the room.`);
-    });
-
-    socket.on("disconnect", () => {
-      console.log(`User disconnected: ${socket.id}`);
-    });
-  });
-
-  return { httpServer, io };
-};
-
-export { setupSocket };
+export { io, app, server };
