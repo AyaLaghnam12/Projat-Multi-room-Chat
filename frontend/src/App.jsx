@@ -1,47 +1,20 @@
 import { useState, useEffect } from "react";
-import { io } from "socket.io-client";
-import Navbar from "./components/Navbar";
 import { Routes, Route, Navigate } from "react-router-dom";
+import Navbar from "./components/Navbar";
 import HomePage from "./pages/HomePage";
 import SignUpPage from "./pages/SignUpPage";
 import LoginPage from "./pages/LoginPage";
 import SettingsPage from "./pages/SettingsPage";
 import ProfilePage from "./pages/ProfilePage";
+import RoomPage from "./pages/RoomPage";
 import { useAuthStore } from "./store/useAuthStore";
 import { useThemeStore } from "./store/useThemeStore";
 import { Loader } from "lucide-react";
 import { Toaster } from "react-hot-toast";
 
-// Socket connection to the backend
-const socket = io("http://localhost:5002");
-
 const App = () => {
   const { authUser, checkAuth, isCheckingAuth } = useAuthStore();
   const { theme } = useThemeStore();
-  const [currentRoom, setCurrentRoom] = useState(null);
-  const [messages, setMessages] = useState([]);
-
-  useEffect(() => {
-    if (currentRoom) {
-      socket.emit("joinRoom", currentRoom); // Join the selected room
-      socket.on("message", (message) => {
-        setMessages((prevMessages) => [...prevMessages, message]);
-      });
-    }
-
-    return () => {
-      if (currentRoom) {
-        socket.emit("leaveRoom", currentRoom); 
-      }
-    };
-  }, [currentRoom]);
-
-  // Sending messages to the room
-  const sendMessage = (message) => {
-    if (message && currentRoom) {
-      socket.emit("sendMessage", message, currentRoom); // Send message to the room
-    }
-  };
 
   useEffect(() => {
     checkAuth();
@@ -76,39 +49,8 @@ const App = () => {
           path="/profile"
           element={authUser ? <ProfilePage /> : <Navigate to="/login" />}
         />
+        <Route path="/rooms" element={<RoomPage />} /> 
       </Routes>
-
-      {/* Multi-Room Chat */}
-      {currentRoom && (
-        <div>
-          <h3>Chat in {currentRoom}</h3>
-          <div>
-            {messages.map((msg, idx) => (
-              <div key={idx}>{msg}</div>
-            ))}
-          </div>
-          <input
-            type="text"
-            placeholder="Type a message"
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                sendMessage(e.target.value);
-                e.target.value = "";
-              }
-            }}
-          />
-        </div>
-      )}
-
-      {/* Room selection dropdown */}
-      <select
-        value={currentRoom}
-        onChange={(e) => setCurrentRoom(e.target.value)}
-      >
-        <option value="Maths">Maths</option>
-        <option value="Physics">Physics</option>
-        <option value="Computer Science">Computer Science</option>
-      </select>
 
       <Toaster />
     </div>
