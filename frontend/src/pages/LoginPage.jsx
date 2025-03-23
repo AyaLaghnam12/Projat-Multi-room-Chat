@@ -15,8 +15,14 @@ const LoginPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    login(formData);
+    try {
+      await login(formData);
+    } catch (error) {
+      console.error("Login Error:", error);
+      alert(error.message || "Something went wrong, please try again.");
+    }
   };
+  
 
   return (
     <div className="h-screen grid lg:grid-cols-2">

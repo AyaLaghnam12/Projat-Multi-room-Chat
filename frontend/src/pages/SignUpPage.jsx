@@ -27,13 +27,18 @@ return true ;
 
   };
 
-  const handleSubmit= (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const success = validateForm ()
-    if (success=== true)  SignUp(formData);
-
+    const success = validateForm();
+    if (!success) return;
+    try {
+      await SignUp(formData);
+    } catch (error) {
+      console.error("Signup Error:", error);
+      alert(error.message || "Something went wrong, please try again.");
+    }
   };
-
+  
   return (
       <div className="min-h-screen grid lg:grid-cols-2 bg-gray-100">
 
