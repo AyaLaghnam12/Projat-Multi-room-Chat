@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Tâches</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: white; /* Fond blanc */
+            margin: 0;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(to bottom, #7494ec, #1a252f);
+            color: white;
+            height: 100vh;
+            padding: 20px;
+            box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            background-color: rgb(222, 230, 255);
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .sidebar .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .sidebar .logo span {
+            color: #000000;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            margin: 8px 0;
+        }
+
+        .sidebar ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar ul li a i {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .sidebar ul li a:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .sidebar ul li a.active {
+            background: #3498db;
+            color: white;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+
+        .main-content {
+            margin-left: 270px; 
+            padding: 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .board {
+            display: flex;
+            gap: 20px;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .column {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            width: 30%;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            text-align: center;
+            color: #4a4a4a;
+            font-size: 20px;
+        }
+
+        .task-list {
+            min-height: 150px;
+        }
+
+        .card {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+            font-size: 14px;
+        }
+
+        .deadline {
+            font-size: 12px;
+            color: #d32f2f;
+            margin-top: 5px;
+        }
+
+        /* Formulaire pour ajouter des tâches */
+        .task-form {
+            background: #f1f1f1;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            width: 50%;
+        }
+
+        .task-form input,
+        .task-form select,
+        .task-form button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .task-form button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <img src="https://static.thenounproject.com/png/495489-200.png" alt="Logo">
+            <span>Plateforme</span>
+        </div>
+        <ul>
+            <li><a href="dashboard.html"><i class='bx bxs-dashboard'></i> Dashboard</a></li>
+            <li><a href="projects.html"><i class='bx bxs-briefcase'></i> Projects</a></li>
+            <li><a href="tasks.html" class="active"><i class='bx bx-check-square'></i> Tasks</a></li>
+            <li><a href="messages.html"><i class='bx bxs-message-dots'></i> Messages</a></li>
+            <li><a href="resources.html"><i class='bx bxs-file-doc'></i> Resources</a></li>
+            <li><a href="admin.html"><i class='bx bxs-cog'></i> Admin Panel</a></li>
+            <li><a href="logout.html"><i class='bx bxs-log-out'></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <h1>Mes Tâches</h1>
+
+        <!-- Formulaire pour ajouter des tâches -->
+        <div class="task-form">
+            <h3>Ajouter une tâche</h3>
+            <form id="task-form">
+                <input type="text" id="task-name" placeholder="Nom de la tâche" required>
+                <select id="task-status">
+                    <option value="todo">À faire</option>
+                    <option value="doing">En cours</option>
+                    <option value="done">Terminé</option>
+                </select>
+                <input type="date" id="task-deadline" required>
+                <button type="submit">Ajouter la tâche</button>
+            </form>
+        </div>
+
+        <div class="board">
+            <div class="column" id="todo">
+                <h2>À faire</h2>
+                <div class="task-list" id="todo-list"></div>
+            </div>
+            <div class="column" id="doing">
+                <h2>En cours</h2>
+                <div class="task-list" id="doing-list"></div>
+            </div>
+            <div class="column" id="done">
+                <h2>Terminé</h2>
+                <div class="task-list" id="done-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tasks = [
+            { name: "Finaliser le rapport", status: "todo", deadline: "2025-03-20" },
+            { name: "Développer la page de login", status: "doing", deadline: "2025-03-18" },
+            { name: "Envoyer la présentation", status: "done", deadline: "2025-03-15" }
+        ];
+
+        function loadTasks() {
+            tasks.forEach(task => {
+                const taskList = document.getElementById(task.status + '-list');
+                const taskCard = document.createElement("div");
+                taskCard.classList.add("card");
+                taskCard.innerHTML = `<strong>${task.name}</strong><div class='deadline'>📅 Deadline: ${task.deadline}</div>`;
+                taskList.appendChild(taskCard);
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", loadTasks);
+
+        // Ajouter une tâche
+        document.getElementById("task-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("task-name").value;
+            const status = document.getElementById("task-status").value;
+            const deadline = document.getElementById("task-deadline").value;
+
+            const newTask = { name, status, deadline };
+            tasks.push(newTask); // Ajouter la tâche à la liste
+
+            // Vider le formulaire
+            document.getElementById("task-form").reset();
+
+            // Recharger les tâches
+            document.getElementById(status + '-list').innerHTML = ''; // Effacer les tâches existantes
+            loadTasks();
+        });
+    </script>
+
+</body>
+</html>

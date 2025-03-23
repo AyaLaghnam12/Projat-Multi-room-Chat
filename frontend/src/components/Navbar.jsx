@@ -1,56 +1,64 @@
-import React from 'react'
-import { Link } from "react-router-dom";
-import { useAuthStore } from "../store/useAuthStore";
-import { LogOut, MessageSquare, Settings, User } from "lucide-react";
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X, Home, User, Settings, MessageCircle } from "lucide-react";
 
 const Navbar = () => {
-  const { logout, authUser } = useAuthStore();
+  const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+
+  const navLinks = [
+    { name: "Home", path: "/", icon: <Home size={20} /> },
+    { name: "Profile", path: "/profile", icon: <User size={20} /> },
+    { name: "Settings", path: "/settings", icon: <Settings size={20} /> },
+    { name: "Rooms", path: "/rooms", icon: <MessageCircle size={20} /> },
+  ];
 
   return (
-    <header
-      className="bg-base-100 border-b border-base-300 fixed w-full top-0 z-40 
-    backdrop-blur-lg bg-base-100/80"
-    >
-      <div className="container mx-auto px-4 h-16">
-        <div className="flex items-center justify-between h-full">
-          <div className="flex items-center gap-8">
-            <Link to="/" className="flex items-center gap-2.5 hover:opacity-80 transition-all">
-              <div className="size-9 rounded-lg bg-primary/10 flex items-center justify-center">
-                <MessageSquare className="w-5 h-5 text-primary" />
-              </div>
-              <h1 className="text-lg font-bold">Chatty</h1>
-            </Link>
-          </div>
+    <nav className="bg-gradient-to-r from-purple-500 to-indigo-500 shadow-lg p-4 fixed top-0 w-full z-50">
+      <div className="container mx-auto flex justify-between items-center">
+        {/* Logo avec effet Glow */}
+        <Link
+          to="/"
+          className="text-white text-3xl font-bold tracking-wide animate-pulse"
+        >
+          Chat<span className="text-yellow-300">App</span>
+        </Link>
 
-          <div className="flex items-center gap-2">
-            <Link
-              to={"/settings"}
-              className={`
-              btn btn-sm gap-2 transition-colors
-              
-              `}
-            >
-              <Settings className="w-4 h-4" />
-              <span className="hidden sm:inline">Settings</span>
-            </Link>
+        {/* Bouton Menu Mobile */}
+        <button
+          className="lg:hidden text-white focus:outline-none transition-transform transform hover:scale-110"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {isOpen ? <X size={28} /> : <Menu size={28} />}
+        </button>
 
-            {authUser && (
-              <>
-                <Link to={"/profile"} className={`btn btn-sm gap-2`}>
-                  <User className="size-5" />
-                  <span className="hidden sm:inline">Profile</span>
-                </Link>
+        {/* Liens de navigation */}
+        <ul
+          className={`lg:flex lg:items-center gap-8 absolute lg:static top-16 left-0 w-full bg-white lg:bg-transparent shadow-xl lg:shadow-none transition-all duration-300 ${
+            isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full lg:opacity-100 lg:translate-y-0"
+          }`}
+        >
+          {navLinks.map((link) => (
+            <li key={link.path} className="text-center lg:text-left">
+              <Link
+                to={link.path}
+                className={`flex items-center gap-2 text-gray-800 lg:text-white py-3 px-6 rounded-lg transition-all duration-300 relative group ${
+                  location.pathname === link.path ? "bg-indigo-600 text-white shadow-md" : ""
+                }`}
+                onClick={() => setIsOpen(false)}
+              >
+                {link.icon}
+                <span className="relative z-10">{link.name}</span>
 
-                <button className="flex gap-2 items-center" onClick={logout}>
-                  <LogOut className="size-5" />
-                  <span className="hidden sm:inline">Logout</span>
-                </button>
-              </>
-            )}
-          </div>
-        </div>
+                {/* Effet Hover Glow */}
+                <span className="absolute inset-0 bg-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg blur-md"></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
-    </header>
+    </nav>
   );
 };
+
 export default Navbar;

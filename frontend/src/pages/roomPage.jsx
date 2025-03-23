@@ -1,84 +1,40 @@
-import { useState, useEffect } from "react";
-import { io } from "socket.io-client";
-import './roomPage.css'; 
-
-const socket = io("http://localhost:5002");
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const RoomPage = () => {
-  const [currentRoom, setCurrentRoom] = useState("Maths");
-  const [messages, setMessages] = useState([]);
-  const [messageInput, setMessageInput] = useState("");
-  const [error, setError] = useState(null);
-  const [sendingMessage, setSendingMessage] = useState(false);
+  const navigate = useNavigate();
+  const [selectedRoom, setSelectedRoom] = useState("");
 
-  useEffect(() => {
-    socket.emit("joinRoom", currentRoom); 
+  const rooms = ["Maths", "Physics", "WEB", "UML", "Administration systeme", "DATA-BASE"];
 
-    socket.on("message", (message) => {
-      setMessages((prevMessages) => [...prevMessages, message]);
-    });
-
-    return () => {
-      socket.emit("leaveRoom", currentRoom); 
-    };
-  }, [currentRoom]);
-
-  const sendMessage = (message) => {
-    if (message && currentRoom) {
-      setSendingMessage(true);
-      socket.emit("sendMessage", message, currentRoom, (response) => {
-        if (response.success) {
-          setSendingMessage(false);
-          setMessageInput(""); 
-        } else {
-          setError("Failed to send message. Please try again.");
-          setSendingMessage(false);
-        }
-      });
-    } else {
-      setError("Message cannot be empty.");
+  const handleJoinRoom = () => {
+    if (selectedRoom) {
+      navigate(`/chat/${selectedRoom}`); // Redirige vers la page de discussion
     }
   };
 
   return (
-    <div className="room-chat-container">
-      <h3>Chat in {currentRoom}</h3>
-
-      {error && <div className="error-message">{error}</div>}
-
-      <div className="message-list">
-        {messages.map((msg, idx) => (
-          <div key={idx} className="message">{msg}</div>
-        ))}
-      </div>
-
-      <input
-        type="text"
-        placeholder="Type a message"
-        value={messageInput}
-        onChange={(e) => setMessageInput(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") {
-            sendMessage(messageInput);
-          }
-        }}
-        disabled={sendingMessage}
-      />
-
-      {sendingMessage && <div className="loading">Sending...</div>}
-
+    <div className="flex flex-col items-center justify-center h-screen bg-gray-100">
+      <h2 className="text-3xl font-bold text-indigo-600 mb-6">Choose a Chat Room</h2>
+      
       <select
-        value={currentRoom}
-        onChange={(e) => setCurrentRoom(e.target.value)}
-        disabled={sendingMessage}
+        value={selectedRoom}
+        onChange={(e) => setSelectedRoom(e.target.value)}
+        className="p-3 border rounded-lg shadow-md"
       >
-        <option value="Maths">Maths</option>
-        <option value="Physics">Physics</option>
-        <option value="WEB">WEB</option>
-        <option value="UML">UML</option>
-        <option value="Administration systeme">Administration systeme</option>
-        <option value="DATA-BASE">DATA-BASE</option>
+        <option value="">Select a Room</option>
+        {rooms.map((room) => (
+          <option key={room} value={room}>{room}</option>
+        ))}
       </select>
+
+      <button
+        onClick={handleJoinRoom}
+        className="mt-4 px-6 py-2 bg-indigo-500 text-white rounded-lg shadow-md hover:bg-indigo-700 transition"
+        disabled={!selectedRoom}
+      >
+        Join Room
+      </button>
     </div>
   );
 };
