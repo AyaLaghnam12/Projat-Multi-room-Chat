@@ -4,10 +4,10 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import path from "path";
 import http from "http"; 
-import { connectDB } from "../lib/db.js"; 
-import authRoutes from "../routes/auth.route.js";
-import messageRoutes from "../routes/message.route.js";
-import { setupSocket } from "../lib/socket.js"; 
+import { connectDB } from "./lib/db.js"; 
+import authRoutes from "./routes/auth.route.js";
+import messageRoutes from "./routes/message.route.js";
+import { setupSocket } from "./lib/socket.js"; 
 
 dotenv.config();
 
