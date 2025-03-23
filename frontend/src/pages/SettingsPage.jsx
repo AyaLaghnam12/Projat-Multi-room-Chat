@@ -3,8 +3,8 @@ import { useThemeStore } from "../store/useThemeStore";
 import { Send } from "lucide-react";
 
 const PREVIEW_MESSAGES = [
-  { id: 1, content: "Hey! How's it going?", isSent: false },
-  { id: 2, content: "I'm doing great! Just working on some new features.", isSent: true },
+  { id: 1, content: "Hey! It's the projet 1 module web ", isSent: false },
+  { id: 2, content: "Yeah , it's the multi-room project.", isSent: true },
 ];
 
 const SettingsPage = () => {
