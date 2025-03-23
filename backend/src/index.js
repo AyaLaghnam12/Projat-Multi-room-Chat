@@ -7,7 +7,9 @@ import http from "http";
 import { connectDB } from "./lib/db.js"; 
 import authRoutes from "./routes/auth.route.js";
 import messageRoutes from "./routes/message.route.js";
+
 import { setupSocket } from "./lib/socket.js"; 
+
 
 dotenv.config();
 
@@ -44,10 +46,9 @@ if (process.env.NODE_ENV === "production") {
 connectDB()
   .then(() => console.log("✅ Database connected"))
   .catch((err) => console.error("❌ Database connection error:", err));
-
-const httpServer = http.createServer(app);
-setupSocket(httpServer); 
+ const { httpServer, io } = setupSocket(app);
 
 httpServer.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
 });
+export default app;
