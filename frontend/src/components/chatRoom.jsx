@@ -1,11 +1,11 @@
-// src/components/ChatRoom.js
+
 import { useEffect, useState } from "react";
 import { io } from "socket.io-client";
 
 const ChatRoom = () => {
   const [messages, setMessages] = useState([]);
   const [message, setMessage] = useState("");
-  const [room, setRoom] = useState("room1"); // default room
+  const [room, setRoom] = useState("room1"); 
 
   useEffect(() => {
     const socket = io("http://localhost:5002", {
@@ -20,18 +20,24 @@ const ChatRoom = () => {
       setMessages((prevMessages) => [...prevMessages, message]);
     });
 
-    socket.emit("joinRoom", room); // Automatically join the room when component mounts
+    socket.emit("joinRoom", room); 
 
     return () => {
       socket.disconnect();
     };
   }, [room]);
 
-  const sendMessage = () => {
+
+ const sendMessage = () => {
     const socket = io("http://localhost:5002");
-    socket.emit("sendMessage", message, room);
-    setMessage("");  // Clear input after sending
+  
+    socket.emit("sendMessage", message, room, (response) => {
+      console.log("Server response:", response); 
+    });
+  
+    setMessage("");  
   };
+  
 
   return (
     <div>
